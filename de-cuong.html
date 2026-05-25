@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề cương ôn thi - Nhập môn ATTT</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand">🛡️ Ôn thi ATTT</a>
+    <button class="nav-toggle" onclick="document.getElementById('nav-menu').classList.toggle('active')">☰</button>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="index.html">🏠 Trang chủ</a></li>
+      <li><a href="de-cuong.html" class="active">📚 Đề cương</a></li>
+      <li><a href="quiz.html?id=1">📝 Đề 1</a></li>
+      <li><a href="quiz.html?id=2">📝 Đề 2</a></li>
+      <li><a href="quiz.html?id=3">📝 Đề 3</a></li>
+      <li><a href="quiz.html?id=4">📝 Đề 4</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>📚 Đề cương ôn thi</h1>
+  <p>Tổng hợp kiến thức 7 chương môn Nhập môn An toàn Thông tin</p>
+  <div class="meta">
+    <span>🎓 7 Chương</span>
+    <span>📝 40 câu trắc nghiệm</span>
+    <span>⏱️ 60 phút</span>
+  </div>
+</section>
+
+<div class="container">
+
+<div class="toc">
+  <h2>📋 Mục lục</h2>
+  <div class="toc-grid">
+    <div class="toc-item"><a href="#chapter1">Chương 1: Mã hoá, Chứng thực, Chữ ký số</a><div class="desc">Cryptography, Authentication, Digital Signature</div></div>
+    <div class="toc-item"><a href="#chapter2">Chương 2: Các giải thuật mã hoá</a><div class="desc">DES, 3DES, AES, RSA, ECC</div></div>
+    <div class="toc-item"><a href="#chapter3">Chương 3: Thăm dò (Footprinting)</a><div class="desc">WHOIS, DNS, Email, Google Hacking</div></div>
+    <div class="toc-item"><a href="#chapter4">Chương 4: Quét mạng (Scanning)</a><div class="desc">Port scanning, Vulnerability scanning</div></div>
+    <div class="toc-item"><a href="#chapter5">Chương 5: Nguy cơ bảo mật</a><div class="desc">SQLi, XSS, Buffer Overflow, CSRF</div></div>
+    <div class="toc-item"><a href="#chapter6">Chương 6: Mã độc & Phân tích</a><div class="desc">Virus, Worm, Trojan, Ransomware</div></div>
+    <div class="toc-item"><a href="#chapter7">Chương 7: Bảo mật mạng không dây</a><div class="desc">WEP, WPA, WPA2, WPA3</div></div>
+  </div>
+</div>
+
+<!-- CHAPTER 1 -->
+<section class="chapter" id="chapter1">
+  <h2><span class="num">1</span>Mã hoá, Chứng thực, Chữ ký số</h2>
+
+  <h3>1.1. Các khái niệm cơ bản</h3>
+  <div class="definition">
+    <strong>Cryptography (Mật mã học)</strong> là khoa học bảo vệ thông tin bằng cách biến đổi (mã hoá) dữ liệu sao cho chỉ người được uỷ quyền mới đọc được.
+  </div>
+  <div class="responsive-table">
+  <table>
+    <tr><th>Thuật ngữ</th><th>Tiếng Anh</th><th>Ý nghĩa</th></tr>
+    <tr><td>Bản rõ</td><td>Plaintext</td><td>Dữ liệu gốc, chưa mã hoá</td></tr>
+    <tr><td>Bản mã</td><td>Ciphertext</td><td>Dữ liệu sau khi mã hoá</td></tr>
+    <tr><td>Mã hoá</td><td>Encryption</td><td>Plaintext → Ciphertext</td></tr>
+    <tr><td>Giải mã</td><td>Decryption</td><td>Ciphertext → Plaintext</td></tr>
+    <tr><td>Khoá</td><td>Key</td><td>Tham số bí mật</td></tr>
+    <tr><td>Phá mã</td><td>Cryptanalysis</td><td>Phân tích phá hệ mã</td></tr>
+  </table>
+  </div>
+
+  <h3>1.2. CIA Triad - 3 mục tiêu cốt lõi</h3>
+  <div class="card-grid">
+    <div class="card"><h3>🔒 Confidentiality (Bí mật)</h3><p>Chỉ người được uỷ quyền đọc được dữ liệu. Đạt bằng <strong>mã hoá</strong>.</p></div>
+    <div class="card"><h3>✅ Integrity (Toàn vẹn)</h3><p>Dữ liệu không bị thay đổi trái phép. Đạt bằng <strong>hash, MAC, chữ ký số</strong>.</p></div>
+    <div class="card"><h3>⚡ Availability (Sẵn sàng)</h3><p>Dữ liệu luôn truy cập được khi cần. Đạt bằng <strong>backup, redundancy, anti-DDoS</strong>.</p></div>
+  </div>
+  <div class="tip">
+    <strong>Mở rộng:</strong> Ngoài CIA còn có <span class="key-term">Authentication</span> (xác thực) và <span class="key-term">Non-repudiation</span> (chống chối bỏ) - đạt bằng <strong>chữ ký số</strong>.
+  </div>
+
+  <h3>1.3. Phân loại mã hoá</h3>
+  <div class="comparison">
+    <div class="left">
+      <h4>🔑 Mã hoá đối xứng (Symmetric)</h4>
+      <ul>
+        <li>Dùng <strong>1 khoá duy nhất</strong>.</li>
+        <li>Nhanh, hiệu quả với data lớn.</li>
+        <li>Khó trao đổi khoá an toàn.</li>
+        <li>Ví dụ: <strong>DES, 3DES, AES, RC4</strong>.</li>
+      </ul>
+    </div>
+    <div class="right">
+      <h4>🗝️ Mã hoá bất đối xứng (Asymmetric)</h4>
+      <ul>
+        <li>Dùng <strong>cặp khoá</strong> Public + Private.</li>
+        <li>Chậm hơn 100-1000 lần.</li>
+        <li>Hỗ trợ chữ ký số.</li>
+        <li>Ví dụ: <strong>RSA, ECC, DH, ElGamal</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>1.4. Hàm băm (Hash Function)</h3>
+  <div class="definition">
+    Hàm băm nhận input <strong>bất kỳ độ dài</strong> → output <strong>cố định độ dài</strong> (digest).
+  </div>
+  <p><strong>Tính chất:</strong></p>
+  <ul>
+    <li><span class="key-term">One-way</span>: Không tính ngược.</li>
+    <li><span class="key-term">Collision resistance</span>: Khó tìm 2 input cùng output.</li>
+    <li><span class="key-term">Avalanche effect</span>: Đổi 1 bit → output đổi hoàn toàn.</li>
+  </ul>
+  <div class="responsive-table">
+  <table>
+    <tr><th>Thuật toán</th><th>Đầu ra</th><th>Trạng thái</th></tr>
+    <tr><td>MD5</td><td>128 bit</td><td><span class="badge badge-danger">⚠ Không an toàn</span></td></tr>
+    <tr><td>SHA-1</td><td>160 bit</td><td><span class="badge badge-danger">⚠ Không khuyến nghị</span></td></tr>
+    <tr><td>SHA-256</td><td>256 bit</td><td><span class="badge badge-success">✓ An toàn</span></td></tr>
+    <tr><td>SHA-3</td><td>224/256/384/512</td><td><span class="badge badge-success">✓ Chuẩn mới</span></td></tr>
+  </table>
+  </div>
+
+  <h3>1.5. MAC, HMAC, Chữ ký số</h3>
+  <div class="responsive-table">
+  <table>
+    <tr><th>Cơ chế</th><th>Khoá</th><th>Integrity</th><th>Auth</th><th>Non-repudiation</th></tr>
+    <tr><td>Hash</td><td>Không</td><td>✓</td><td>✗</td><td>✗</td></tr>
+    <tr><td>MAC/HMAC</td><td>Đối xứng</td><td>✓</td><td>✓</td><td>✗</td></tr>
+    <tr><td>Chữ ký số</td><td>Bất đối xứng</td><td>✓</td><td>✓</td><td>✓</td></tr>
+  </table>
+  </div>
+
+  <h4>Quy trình chữ ký số:</h4>
+  <p><strong>Ký (người gửi):</strong> Hash(M) → Encrypt(H, K<sub>priv_sender</sub>) → Signature S → Gửi (M, S).</p>
+  <p><strong>Verify (người nhận):</strong> H' = Hash(M) → H = Decrypt(S, K<sub>pub_sender</sub>) → So sánh H với H'.</p>
+
+  <div class="note">
+    <strong>Ghi nhớ:</strong>
+    <ul>
+      <li>Ký dùng <strong>PRIVATE</strong> key của người gửi.</li>
+      <li>Verify dùng <strong>PUBLIC</strong> key của người gửi.</li>
+      <li>Mã hoá bí mật: dùng <strong>PUBLIC</strong> key của người nhận.</li>
+      <li>Giải mã: dùng <strong>PRIVATE</strong> key của người nhận.</li>
+    </ul>
+  </div>
+
+  <h3>1.6. PKI (Public Key Infrastructure)</h3>
+  <div class="card-grid">
+    <div class="card"><h3>CA</h3><p>Certificate Authority - cấp chứng chỉ.</p></div>
+    <div class="card"><h3>RA</h3><p>Registration Authority - xác minh danh tính.</p></div>
+    <div class="card"><h3>CRL</h3><p>Danh sách chứng chỉ thu hồi.</p></div>
+    <div class="card"><h3>OCSP</h3><p>Kiểm tra trạng thái online (real-time).</p></div>
+  </div>
+  <p><strong>Chuẩn chứng chỉ:</strong> X.509 (Version, Serial, Issuer, Validity, Subject, Public Key, Extensions, Signature).</p>
+  <p><strong>Mô hình trust:</strong> Hierarchical (PKI), Web of Trust (PGP), Bridge CA.</p>
+</section>
+
+<!-- CHAPTER 2 -->
+<section class="chapter" id="chapter2">
+  <h2><span class="num">2</span>Các giải thuật mã hoá</h2>
+
+  <h3>2.1. DES (Data Encryption Standard)</h3>
+  <div class="card-grid">
+    <div class="card"><h3>📦 Block</h3><p><strong>64 bit</strong></p></div>
+    <div class="card"><h3>🔑 Key</h3><p><strong>56 bit</strong></p></div>
+    <div class="card"><h3>🔄 Rounds</h3><p><strong>16 vòng Feistel</strong></p></div>
+    <div class="card"><h3>⚠️ Trạng thái</h3><p><span class="badge badge-danger">Đã bị phá</span></p></div>
+  </div>
+
+  <h3>2.2. 3DES</h3>
+  <p>Áp dụng DES 3 lần: <code>C = E(K3, D(K2, E(K1, P)))</code>. Khoá hiệu dụng 112 (2 keys) hoặc 168 bit (3 keys).</p>
+
+  <h3>2.3. AES</h3>
+  <p>Chuẩn quốc tế, dựa trên <strong>Rijndael</strong>, cấu trúc <strong>SPN</strong>.</p>
+  <div class="responsive-table">
+  <table>
+    <tr><th>Phiên bản</th><th>Key</th><th>Block</th><th>Rounds</th></tr>
+    <tr><td>AES-128</td><td>128 bit</td><td>128 bit</td><td><strong>10</strong></td></tr>
+    <tr><td>AES-192</td><td>192 bit</td><td>128 bit</td><td><strong>12</strong></td></tr>
+    <tr><td>AES-256</td><td>256 bit</td><td>128 bit</td><td><strong>14</strong></td></tr>
+  </table>
+  </div>
+
+  <h3>2.4. Mode hoạt động</h3>
+  <div class="responsive-table">
+  <table>
+    <tr><th>Mode</th><th>Đặc điểm</th><th>Đánh giá</th></tr>
+    <tr><td><strong>ECB</strong></td><td>Mã hoá độc lập từng block</td><td><span class="badge badge-danger">Không an toàn</span></td></tr>
+    <tr><td><strong>CBC</strong></td><td>XOR với ciphertext trước + IV</td><td><span class="badge badge-warning">Ổn</span></td></tr>
+    <tr><td><strong>CTR</strong></td><td>Mã hoá counter</td><td><span class="badge badge-success">Tốt</span></td></tr>
+    <tr><td><strong>GCM</strong></td><td>CTR + Auth tag (AEAD)</td><td><span class="badge badge-success">Khuyến nghị</span></td></tr>
+  </table>
+  </div>
+
+  <h3>2.5. RSA</h3>
+  <div class="definition">
+    Dựa trên độ khó của bài toán <strong>phân tích thừa số nguyên tố</strong> của n = p × q.
+  </div>
+  <p><strong>Sinh khoá:</strong></p>
+  <ol>
+    <li>Chọn p, q là 2 số nguyên tố lớn.</li>
+    <li>Tính n = p × q.</li>
+    <li>Tính φ(n) = (p-1)(q-1).</li>
+    <li>Chọn e: gcd(e, φ(n)) = 1.</li>
+    <li>Tính d: d × e ≡ 1 (mod φ(n)).</li>
+    <li>Public = (e, n) — Private = (d, n).</li>
+  </ol>
+  <div class="tip">
+    <strong>Mã hoá:</strong> C = M<sup>e</sup> mod n<br>
+    <strong>Giải mã:</strong> M = C<sup>d</sup> mod n
+  </div>
+  <p><strong>Ví dụ:</strong> p=11, q=13, e=7 → n=143, φ(n)=120, d=103.</p>
+
+  <h3>2.6. ECC vs RSA</h3>
+  <div class="responsive-table">
+  <table>
+    <tr><th>An toàn</th><th>RSA</th><th>ECC</th></tr>
+    <tr><td>128 bit</td><td>3072 bit key</td><td><strong>256 bit key</strong></td></tr>
+    <tr><td>256 bit</td><td>15360 bit key</td><td><strong>512 bit key</strong></td></tr>
+  </table>
+  </div>
+  <p>ECC dựa trên <strong>ECDLP</strong>. Phù hợp mobile, IoT vì khoá ngắn, nhanh, tiết kiệm năng lượng.</p>
+
+  <h3>2.7. Diffie-Hellman</h3>
+  <p>Giao thức trao đổi khoá qua kênh không an toàn.</p>
+  <div class="warning">
+    <strong>Lưu ý:</strong> DH cơ bản không có authentication → dễ bị MITM. Cần kết hợp chữ ký số (như TLS).
+  </div>
+</section>
+
+<!-- CHAPTER 3 -->
+<section class="chapter" id="chapter3">
+  <h2><span class="num">3</span>Thăm dò (Footprinting)</h2>
+
+  <h3>3.1. Khái niệm</h3>
+  <div class="definition">
+    <strong>Footprinting</strong> = bước 1 trong tấn công - thu thập thông tin về mục tiêu. Thường passive, không trực tiếp tương tác.
+  </div>
+
+  <h3>3.2. Cyber Kill Chain</h3>
+  <ol>
+    <li><strong>Reconnaissance</strong> (Footprinting)</li>
+    <li><strong>Scanning</strong></li>
+    <li><strong>Gaining Access</strong></li>
+    <li><strong>Maintaining Access</strong></li>
+    <li><strong>Clearing Tracks</strong></li>
+  </ol>
+
+  <h3>3.3. Đối tượng thông tin</h3>
+  <div class="card-grid">
+    <div class="card"><h3>🌐 Network</h3><p>Domain, IP, network blocks, services, ACLs, IDS.</p></div>
+    <div class="card"><h3>💻 System</h3><p>Users, banners, OS, architecture, SNMP info.</p></div>
+    <div class="card"><h3>🏢 Organization</h3><p>Employee, address, phone, news, org chart.</p></div>
+  </div>
+
+  <h3>3.4. Các kỹ thuật thăm dò</h3>
+
+  <h4>a) WHOIS Footprinting</h4>
+  <p>Tra cứu thông tin chủ domain. RIRs:</p>
+  <p>
+    <span class="badge badge-info">AfriNIC (Châu Phi)</span>
+    <span class="badge badge-info">ARIN (Bắc Mỹ)</span>
+    <span class="badge badge-info">APNIC (Asia-Pacific)</span>
+    <span class="badge badge-info">LACNIC (Mỹ Latin)</span>
+    <span class="badge badge-info">RIPE NCC (Châu Âu)</span>
+  </p>
+
+  <h4>b) DNS Footprinting</h4>
+  <div class="responsive-table">
+  <table>
+    <tr><th>Record</th><th>Ý nghĩa</th><th>Khai thác</th></tr>
+    <tr><td><strong>A</strong></td><td>Hostname → IPv4</td><td>Tìm IP server</td></tr>
+    <tr><td><strong>AAAA</strong></td><td>Hostname → IPv6</td><td>Tìm IPv6</td></tr>
+    <tr><td><strong>MX</strong></td><td>Mail Exchanger</td><td>Tấn công email</td></tr>
+    <tr><td><strong>NS</strong></td><td>Name Server</td><td>Phát hiện DNS provider</td></tr>
+    <tr><td><strong>CNAME</strong></td><td>Alias</td><td>Tìm subdomain ẩn</td></tr>
+    <tr><td><strong>SOA</strong></td><td>Authority + admin email</td><td>Email contact</td></tr>
+    <tr><td><strong>PTR</strong></td><td>IP → hostname</td><td>Reverse DNS</td></tr>
+    <tr><td><strong>HINFO</strong></td><td>CPU + OS</td><td><span class="key-term">Cực nguy hiểm</span></td></tr>
+  </table>
+  </div>
+
+  <h4>c) Network Footprinting & Traceroute</h4>
+  <p>Traceroute dùng <strong>trường TTL</strong> của ICMP/UDP để khám phá các router trên đường đi → vẽ được network topology.</p>
+
+  <h4>d) Website Footprinting</h4>
+  <ul>
+    <li>Phân tích site: software, version, OS, paths, CMS.</li>
+    <li><strong>Web mirroring</strong>: HTTrack, Wget, BlackWidow.</li>
+    <li><strong>Wayback Machine</strong> (archive.org): Xem snapshot cũ.</li>
+    <li>Tool xem header: Burp Suite, ZAProxy.</li>
+  </ul>
+
+  <h4>e) Email Footprinting</h4>
+  <p>Phân tích header lấy: Sender IP, mail servers, date, DKIM signature, internal hostnames.</p>
+
+  <h4>f) Google Hacking (Dorking)</h4>
+  <div class="responsive-table">
+  <table>
+    <tr><th>Toán tử</th><th>Ý nghĩa</th><th>Ví dụ</th></tr>
+    <tr><td><code>site:</code></td><td>Trong domain</td><td>site:example.com</td></tr>
+    <tr><td><code>inurl:</code></td><td>Trong URL</td><td>inurl:admin</td></tr>
+    <tr><td><code>intitle:</code></td><td>Trong tiêu đề</td><td>intitle:"index of"</td></tr>
+    <tr><td><code>filetype:</code></td><td>Theo loại file</td><td>filetype:pdf</td></tr>
+    <tr><td><code>cache:</code></td><td>Bản cache</td><td>cache:example.com</td></tr>
+  </table>
+  </div>
+
+  <h3>3.5. Phòng chống</h3>
+  <ol>
+    <li>Giới hạn nhân viên truy cập social media từ mạng công ty.</li>
+    <li>Cấu hình web server tránh rò rỉ (ẩn banner).</li>
+    <li>Tách DNS internal/external (split DNS), giới hạn zone transfer.</li>
+    <li>Disable directory listing.</li>
+    <li>Đào tạo về social engineering.</li>
+    <li>Dùng WHOIS Privacy.</li>
+    <li>Mã hoá thông tin nhạy cảm.</li>
+  </ol>
+</section>
+
+<!-- CHAPTER 4 -->
+<section class="chapter" id="chapter4">
+  <h2><span class="num">4</span>Quét mạng (Scanning)</h2>
+
+  <h3>4.1. Phân loại</h3>
+  <div class="card-grid">
+    <div class="card"><h3>🚪 Port Scanning</h3><p>Quét cổng TCP/UDP để xác định service.</p></div>
+    <div class="card"><h3>🌐 Network Scanning</h3><p>Xác định live hosts trong dải IP.</p></div>
+    <div class="card"><h3>🐛 Vulnerability Scanning</h3><p>Phát hiện lỗ hổng.</p></div>
+  </div>
+
+  <h3>4.2. Methodology 6 bước</h3>
+  <ol>
+    <li>Check Live Systems (Ping Sweep)</li>
+    <li>Check Open Ports</li>
+    <li>Banner Grabbing</li>
+    <li>Scan Vulnerability</li>
+    <li>Draw Network Diagram</li>
+    <li>Prepare Proxies</li>
+  </ol>
+
+  <h3>4.3. TCP 3-way Handshake & Flags</h3>
+  <div class="comparison">
+    <div class="left">
+      <h4>3-way Handshake</h4>
+      <ol>
+        <li>Client → Server: <strong>SYN</strong></li>
+        <li>Server → Client: <strong>SYN/ACK</strong></li>
+        <li>Client → Server: <strong>ACK</strong></li>
+      </ol>
+    </div>
+    <div class="right">
+      <h4>TCP Flags</h4>
+      <ul>
+        <li><strong>SYN</strong>: Khởi tạo</li>
+        <li><strong>ACK</strong>: Xác nhận</li>
+        <li><strong>FIN</strong>: Kết thúc</li>
+        <li><strong>RST</strong>: Reset</li>
+        <li><strong>PSH</strong>: Push data</li>
+        <li><strong>URG</strong>: Urgent</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>4.4. Kỹ thuật quét Port</h3>
+  <div class="responsive-table">
+  <table>
+    <tr><th>Kỹ thuật</th><th>Nmap</th><th>Port mở</th><th>Port đóng</th></tr>
+    <tr><td><strong>TCP Connect</strong></td><td><code>-sT</code></td><td>SYN/ACK → ACK</td><td>RST</td></tr>
+    <tr><td><strong>SYN Stealth</strong></td><td><code>-sS</code></td><td>SYN/ACK (gửi RST)</td><td>RST</td></tr>
+    <tr><td><strong>FIN Scan</strong></td><td><code>-sF</code></td><td>Không phản hồi</td><td>RST/ACK</td></tr>
+    <tr><td><strong>NULL Scan</strong></td><td><code>-sN</code></td><td>Không phản hồi</td><td>RST/ACK</td></tr>
+    <tr><td><strong>Xmas Scan</strong></td><td><code>-sX</code></td><td>Không phản hồi</td><td>RST</td></tr>
+    <tr><td><strong>UDP Scan</strong></td><td><code>-sU</code></td><td>Không phản hồi</td><td>ICMP Unreachable</td></tr>
+    <tr><td><strong>ACK Scan</strong></td><td><code>-sA</code></td><td colspan="2">Map firewall rules</td></tr>
+    <tr><td><strong>IDLE Scan</strong></td><td><code>-sI</code></td><td colspan="2">Dùng zombie host</td></tr>
+  </table>
+  </div>
+  <div class="warning">
+    FIN/NULL/Xmas Scan <strong>KHÔNG hoạt động trên Windows</strong> (Windows phản hồi RST cho cả 2 case).
+  </div>
+
+  <h3>4.5. Banner Grabbing</h3>
+  <pre><code>HTTP: Server: Apache/2.4.41 (Ubuntu)
+SSH: SSH-2.0-OpenSSH_8.2p1
+SMTP: 220 mail.example.com ESMTP Postfix</code></pre>
+
+  <h3>4.6. Proxy, Anonymizer, IP Spoofing</h3>
+  <ul>
+    <li><strong>Proxy</strong>: Giấu IP nguồn. Proxy chain → khó truy vết nhưng chậm.</li>
+    <li><strong>HTTP Tunneling</strong>: Đóng gói giao thức khác qua HTTP/HTTPS (port 80/443).</li>
+    <li><strong>Anonymizer</strong>: Loại bỏ thông tin nhận dạng. Ví dụ: <strong>Tor (Onion Routing)</strong>.</li>
+    <li><strong>IP Spoofing</strong>: Không thể hoàn thành TCP 3-way handshake. Phát hiện qua TTL, IP ID, TCP flow.</li>
+  </ul>
+
+  <h3>4.7. Phòng chống Scanning</h3>
+  <ol>
+    <li>Đóng các port không cần thiết.</li>
+    <li>Cấu hình firewall và IDS/IPS.</li>
+    <li>Disable service không cần.</li>
+    <li>Ẩn/customize banner.</li>
+    <li>Honeypot bẫy attacker.</li>
+    <li>Cập nhật patch.</li>
+  </ol>
+</section>
+
+<!-- CHAPTER 5 -->
+<section class="chapter" id="chapter5">
+  <h2><span class="num">5</span>Nguy cơ bảo mật</h2>
+
+  <h3>5.1. Buffer Overflow</h3>
+  <div class="comparison">
+    <div class="left">
+      <h4>Stack-based</h4>
+      <ul><li>Trên stack (local vars).</li><li>Overwrite return address.</li><li>Chuyển control flow đến shellcode.</li></ul>
+    </div>
+    <div class="right">
+      <h4>Heap-based</h4>
+      <ul><li>Trên heap (malloc/new).</li><li>Overwrite metadata, function pointer.</li><li>Khai thác phức tạp hơn.</li></ul>
+    </div>
+  </div>
+  <p><strong>Phòng chống:</strong></p>
+  <ul>
+    <li><span class="key-term">ASLR</span> - Ngẫu nhiên hoá địa chỉ.</li>
+    <li><span class="key-term">DEP / NX bit</span> - Vùng data không thực thi.</li>
+    <li><span class="key-term">Stack Canary</span> - Check giữa buffer và return address.</li>
+    <li>Bounds checking, safe functions (strncpy thay strcpy).</li>
+  </ul>
+
+  <h3>5.2. SQL Injection</h3>
+  <pre><code>// Code có lỗ hổng
+$query = "SELECT * FROM users WHERE name = '$user'";
+
+// Payload tấn công
+user = ' OR '1'='1
+→ Lấy được tất cả user</code></pre>
+  <div class="tip">
+    <strong>Phòng chống:</strong> Prepared Statements (tốt nhất), Input validation, Least privilege, WAF, ORM.
+  </div>
+
+  <h3>5.3. XSS (Cross-Site Scripting)</h3>
+  <div class="responsive-table">
+  <table>
+    <tr><th>Loại</th><th>Đặc điểm</th></tr>
+    <tr><td><strong>Stored XSS</strong></td><td>Lưu trên server/DB, thực thi khi user xem</td></tr>
+    <tr><td><strong>Reflected XSS</strong></td><td>Trong URL, server reflect lại</td></tr>
+    <tr><td><strong>DOM-based XSS</strong></td><td>Thực thi qua DOM, server không thấy</td></tr>
+  </table>
+  </div>
+  <p><strong>Phòng chống:</strong> Output encoding, CSP, HttpOnly cookie, input validation.</p>
+
+  <h3>5.4. CSRF</h3>
+  <p>Buộc user thực hiện hành động ngoài ý muốn trên site đã đăng nhập.</p>
+  <p><strong>Phòng:</strong> CSRF Token, SameSite cookie, kiểm tra Referer.</p>
+
+  <h3>5.5. Tấn công khác</h3>
+  <div class="card-grid">
+    <div class="card"><h3>🔓 Privilege Escalation</h3><p>Nâng quyền user → admin.</p></div>
+    <div class="card"><h3>🕵️ MITM</h3><p>Chen vào giữa kết nối. Phòng: HTTPS, VPN.</p></div>
+    <div class="card"><h3>💥 DoS/DDoS</h3><p>Làm quá tải server. Phòng: Rate limit, CDN.</p></div>
+    <div class="card"><h3>🔑 Password Attacks</h3><p>Brute force, Dictionary, Rainbow. Phòng: MFA, salt.</p></div>
+  </div>
+</section>
+
+<!-- CHAPTER 6 -->
+<section class="chapter" id="chapter6">
+  <h2><span class="num">6</span>Mã độc & Phân tích</h2>
+
+  <h3>6.1. Phân loại Malware</h3>
+  <div class="responsive-table">
+  <table>
+    <tr><th>Loại</th><th>Đặc điểm</th><th>Ví dụ</th></tr>
+    <tr><td><strong>Virus</strong></td><td>Tự nhân bản, cần host program</td><td>ILOVEYOU</td></tr>
+    <tr><td><strong>Worm</strong></td><td>Tự lan qua mạng, KHÔNG cần host</td><td>WannaCry, Conficker</td></tr>
+    <tr><td><strong>Trojan</strong></td><td>Giả mạo, không tự nhân bản</td><td>Zeus, Emotet</td></tr>
+    <tr><td><strong>Ransomware</strong></td><td>Mã hoá file, đòi tiền chuộc</td><td>LockBit, Conti</td></tr>
+    <tr><td><strong>Spyware</strong></td><td>Theo dõi user</td><td>Pegasus</td></tr>
+    <tr><td><strong>Adware</strong></td><td>Hiển thị quảng cáo</td><td>Fireball</td></tr>
+    <tr><td><strong>Rootkit</strong></td><td>Ẩn ở kernel</td><td>Stoned Bootkit</td></tr>
+    <tr><td><strong>Keylogger</strong></td><td>Ghi keystrokes</td><td>HawkEye</td></tr>
+    <tr><td><strong>Botnet</strong></td><td>Mạng zombie + C&C server</td><td>Mirai</td></tr>
+  </table>
+  </div>
+
+  <h3>6.2. Kỹ thuật phân tích</h3>
+  <div class="comparison">
+    <div class="left">
+      <h4>🔍 Static Analysis</h4>
+      <ul>
+        <li>KHÔNG thực thi.</li>
+        <li>Hash, strings, PE header.</li>
+        <li>Disassembly.</li>
+        <li>Tool: <strong>IDA Pro, Ghidra, PEview, Strings</strong>.</li>
+      </ul>
+    </div>
+    <div class="right">
+      <h4>⚡ Dynamic Analysis</h4>
+      <ul>
+        <li>Thực thi trong sandbox.</li>
+        <li>Monitor process, network, registry.</li>
+        <li>Tool: <strong>Cuckoo Sandbox, Process Monitor, Wireshark, INetSim</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>6.3. Phòng chống</h3>
+  <ol>
+    <li>Cài Antivirus/EDR, cập nhật định kỳ.</li>
+    <li>Patch management.</li>
+    <li>Backup 3-2-1 (3 copies, 2 media, 1 offline).</li>
+    <li>Security awareness training.</li>
+    <li>Least privilege.</li>
+    <li>Application whitelisting.</li>
+    <li>Email security gateway.</li>
+    <li>Network segmentation.</li>
+  </ol>
+</section>
+
+<!-- CHAPTER 7 -->
+<section class="chapter" id="chapter7">
+  <h2><span class="num">7</span>Bảo mật mạng không dây</h2>
+
+  <h3>7.1. Khái niệm cơ bản</h3>
+  <ul>
+    <li><strong>SSID</strong>: Tên mạng Wi-Fi</li>
+    <li><strong>BSSID</strong>: MAC của AP</li>
+    <li><strong>AP</strong>: Access Point</li>
+    <li><strong>Chuẩn 802.11</strong>: a/b/g/n/ac/ax</li>
+  </ul>
+
+  <h3>7.2. Các chuẩn bảo mật</h3>
+  <div class="responsive-table">
+  <table>
+    <tr><th>Chuẩn</th><th>Năm</th><th>Thuật toán</th><th>Đánh giá</th></tr>
+    <tr><td><strong>WEP</strong></td><td>1999</td><td>RC4</td><td><span class="badge badge-danger">⚠ Đã phá</span></td></tr>
+    <tr><td><strong>WPA</strong></td><td>2003</td><td>RC4 + TKIP</td><td><span class="badge badge-danger">⚠ Lỗ hổng</span></td></tr>
+    <tr><td><strong>WPA2</strong></td><td>2004</td><td>AES-CCMP</td><td><span class="badge badge-warning">Ổn (KRACK)</span></td></tr>
+    <tr><td><strong>WPA3</strong></td><td>2018</td><td>AES-GCMP + SAE</td><td><span class="badge badge-success">✓ Mạnh nhất</span></td></tr>
+  </table>
+  </div>
+
+  <h3>7.3. Chế độ xác thực</h3>
+  <div class="comparison">
+    <div class="left">
+      <h4>Personal (PSK)</h4>
+      <p>Pre-Shared Key chung. Phù hợp gia đình.</p>
+    </div>
+    <div class="right">
+      <h4>Enterprise (802.1X)</h4>
+      <p>Kết hợp <strong>RADIUS</strong>, mỗi user credential riêng. Phù hợp doanh nghiệp.</p>
+    </div>
+  </div>
+
+  <h3>7.4. Tấn công Wi-Fi</h3>
+  <div class="card-grid">
+    <div class="card"><h3>🔓 WEP/WPA2 Cracking</h3><p>Capture handshake → brute force offline.</p></div>
+    <div class="card"><h3>👯 Evil Twin</h3><p>AP giả cùng SSID → lừa user → MITM.</p></div>
+    <div class="card"><h3>🛑 Deauth Attack</h3><p>Ngắt kết nối → reconnect → bắt handshake.</p></div>
+    <div class="card"><h3>🦹 Rogue AP</h3><p>AP trái phép gắn vào mạng nội bộ.</p></div>
+    <div class="card"><h3>🎭 MAC Spoofing</h3><p>Bypass MAC filtering.</p></div>
+    <div class="card"><h3>🐛 WPS Attack</h3><p>Pixie Dust, Reaver brute force PIN.</p></div>
+  </div>
+
+  <h3>7.5. WPA3 cải tiến</h3>
+  <ul>
+    <li><strong>SAE</strong> thay PSK → kháng dictionary attack offline.</li>
+    <li><strong>Forward secrecy</strong>.</li>
+    <li><strong>PMF (802.11w)</strong> bắt buộc → chống deauth.</li>
+    <li>OWE cho mạng open.</li>
+  </ul>
+
+  <h3>7.6. Biện pháp bảo mật</h3>
+  <ol>
+    <li>Dùng WPA3 hoặc tối thiểu WPA2-AES.</li>
+    <li>Password mạnh (≥ 12 ký tự).</li>
+    <li>Tắt WPS.</li>
+    <li>Đổi default SSID + admin password.</li>
+    <li>Cập nhật firmware.</li>
+    <li>Network segmentation (VLAN, guest network).</li>
+    <li>WIDS/WIPS giám sát.</li>
+    <li>Bật PMF chống deauth.</li>
+    <li>Doanh nghiệp: 802.1X + RADIUS.</li>
+    <li>Dùng VPN trên Wi-Fi công cộng.</li>
+  </ol>
+</section>
+
+<!-- TIPS -->
+<section class="chapter">
+  <h2><span class="num">💡</span>Bí quyết ôn thi</h2>
+
+  <div class="tip">
+    <strong>Phân biệt các cặp khái niệm:</strong>
+    <ul>
+      <li>Đối xứng ↔ Bất đối xứng</li>
+      <li>Hash ↔ MAC ↔ Chữ ký số</li>
+      <li>Virus ↔ Worm ↔ Trojan</li>
+      <li>Static ↔ Dynamic Analysis</li>
+      <li>WEP ↔ WPA ↔ WPA2 ↔ WPA3</li>
+      <li>TCP Connect ↔ SYN ↔ FIN ↔ NULL ↔ Xmas ↔ UDP</li>
+    </ul>
+  </div>
+
+  <div class="warning">
+    <strong>Câu hỏi "bẫy":</strong>
+    <ul>
+      <li>"Khoá ký?" → Private key của người gửi.</li>
+      <li>"Khoá verify?" → Public key của người gửi.</li>
+      <li>"Khoá mã hoá bí mật?" → Public key của người nhận.</li>
+      <li>"Chữ ký số có confidentiality?" → KHÔNG.</li>
+      <li>"FIN/NULL/Xmas trên Windows?" → Không hoạt động.</li>
+    </ul>
+  </div>
+
+  <div class="tip">
+    <strong>Công thức RSA cần nhớ:</strong>
+    <ul>
+      <li>n = p × q</li>
+      <li>φ(n) = (p-1)(q-1)</li>
+      <li>e × d ≡ 1 (mod φ(n))</li>
+      <li>Mã hoá: C = M<sup>e</sup> mod n</li>
+      <li>Giải mã: M = C<sup>d</sup> mod n</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <strong>Số liệu quan trọng:</strong>
+    <ul>
+      <li>DES: Block 64-bit, Key 56-bit, 16 rounds.</li>
+      <li>AES: Block 128-bit, Key 128/192/256, Rounds 10/12/14.</li>
+      <li>MD5: 128 bit; SHA-1: 160 bit; SHA-256: 256 bit.</li>
+    </ul>
+  </div>
+
+  <div class="text-center" style="margin-top: 30px;">
+    <a href="quiz.html?id=1" class="btn btn-primary">🚀 Bắt đầu làm đề thi thử</a>
+  </div>
+</section>
+
+</div>
+
+<footer class="footer">
+  <p><strong>🛡️ Ôn thi Nhập môn An toàn Thông tin</strong></p>
+  <p>Chúc bạn ôn thi tốt và đạt kết quả cao! 🎓</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề thi thử - Nhập môn ATTT</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand">🛡️ Ôn thi ATTT</a>
+    <button class="nav-toggle" onclick="document.getElementById('nav-menu').classList.toggle('active')">☰</button>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="index.html">🏠 Trang chủ</a></li>
+      <li><a href="de-cuong.html">📚 Đề cương</a></li>
+      <li><a href="quiz.html?id=1" id="nav-de1">📝 Đề 1</a></li>
+      <li><a href="quiz.html?id=2" id="nav-de2">📝 Đề 2</a></li>
+      <li><a href="quiz.html?id=3" id="nav-de3">📝 Đề 3</a></li>
+      <li><a href="quiz.html?id=4" id="nav-de4">📝 Đề 4</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="quiz-header">
+    <h1 id="exam-title">Đang tải...</h1>
+    <div class="quiz-info">
+      <span class="info-badge">📚 40 câu</span>
+      <span class="info-badge">⏱️ 60 phút</span>
+      <span class="info-badge score">📊 10 điểm</span>
+    </div>
+  </div>
+
+  <main id="quiz-main">
+    <div class="card text-center" style="padding: 50px;">
+      <div style="font-size: 2em;">⏳</div>
+      <p>Đang tải đề thi...</p>
+    </div>
+  </main>
+</div>
+
+<footer class="footer">
+  <p><strong>🛡️ Ôn thi Nhập môn An toàn Thông tin</strong></p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/quiz.js"></script>
+<script>
+// Highlight nav item của đề hiện tại
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  if (id) {
+    const navItem = document.getElementById('nav-de' + id);
+    if (navItem) navItem.classList.add('active');
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ôn thi cuối kỳ môn Nhập môn An toàn Thông tin - Đề cương + 4 đề thi thử trắc nghiệm">
+<title>Ôn thi - Nhập môn An toàn Thông tin</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand">🛡️ Ôn thi ATTT</a>
+    <button class="nav-toggle" onclick="document.getElementById('nav-menu').classList.toggle('active')">☰</button>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="index.html" class="active">🏠 Trang chủ</a></li>
+      <li><a href="de-cuong.html">📚 Đề cương</a></li>
+      <li><a href="quiz.html?id=1">📝 Đề 1</a></li>
+      <li><a href="quiz.html?id=2">📝 Đề 2</a></li>
+      <li><a href="quiz.html?id=3">📝 Đề 3</a></li>
+      <li><a href="quiz.html?id=4">📝 Đề 4</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>📚 Ôn thi cuối kỳ</h1>
+  <p>Môn: <strong>Nhập môn An toàn Thông tin</strong></p>
+  <p style="margin-top:8px; font-size:0.95em; opacity:0.9;">Đề cương ôn tập đầy đủ + 4 đề thi thử trắc nghiệm có giải thích chi tiết</p>
+  <div class="meta">
+    <span>🎓 7 Chương lý thuyết</span>
+    <span>📝 4 đề thi thử × 40 câu</span>
+    <span>⏱️ 60 phút/đề</span>
+    <span>💡 Có giải thích đáp án</span>
+  </div>
+</section>
+
+<div class="container">
+
+  <h2 style="color: var(--primary); margin-bottom: 6px;">📖 Bắt đầu ôn tập</h2>
+  <p style="color: var(--text-light); margin-bottom: 24px;">Chọn nội dung bạn muốn ôn tập bên dưới</p>
+
+  <div class="card-grid">
+    <a href="de-cuong.html" class="card" style="text-decoration: none; color: inherit;">
+      <div class="card-icon">📚</div>
+      <h3>Đề cương ôn thi</h3>
+      <p>Tóm tắt toàn bộ kiến thức 7 chương: Mã hoá, Chữ ký số, Footprinting, Scanning, Lỗ hổng, Mã độc, Wi-Fi.</p>
+      <span class="btn btn-primary" style="pointer-events: none;">Xem đề cương →</span>
+    </a>
+
+    <a href="quiz.html?id=1" class="card" style="text-decoration: none; color: inherit;">
+      <div class="card-icon">📝</div>
+      <h3>Đề thi thử số 1</h3>
+      <p>40 câu trắc nghiệm cơ bản về mã hoá đối xứng/bất đối xứng, hàm băm, footprinting, scanning, malware...</p>
+      <span class="btn btn-success" style="pointer-events: none;">Làm đề 1 →</span>
+    </a>
+
+    <a href="quiz.html?id=2" class="card" style="text-decoration: none; color: inherit;">
+      <div class="card-icon">📝</div>
+      <h3>Đề thi thử số 2</h3>
+      <p>40 câu nâng cao: AES rounds, DH, PKI, OCSP, Idle Scan, ASLR, Rootkit, WPA3 SAE...</p>
+      <span class="btn btn-success" style="pointer-events: none;">Làm đề 2 →</span>
+    </a>
+
+    <a href="quiz.html?id=3" class="card" style="text-decoration: none; color: inherit;">
+      <div class="card-icon">📝</div>
+      <h3>Đề thi thử số 3</h3>
+      <p>40 câu chuyên sâu: ECDLP, Web of Trust, Tor, IP Spoofing detection, WannaCry, 802.1X...</p>
+      <span class="btn btn-success" style="pointer-events: none;">Làm đề 3 →</span>
+    </a>
+
+    <a href="quiz.html?id=4" class="card" style="text-decoration: none; color: inherit;">
+      <div class="card-icon">📝</div>
+      <h3>Đề thi thử số 4</h3>
+      <p>40 câu tổng hợp: Block modes (ECB, GCM), Stack Canary, DEP, CSRF, Rogue AP, Honeypot...</p>
+      <span class="btn btn-success" style="pointer-events: none;">Làm đề 4 →</span>
+    </a>
+
+    <div class="card" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-color: var(--accent);">
+      <div class="card-icon">💡</div>
+      <h3>Hai chế độ học</h3>
+      <p><strong>📖 Luyện tập:</strong> Chọn đáp án → xem giải thích ngay.</p>
+      <p style="margin-top: 8px;"><strong>📝 Thi thật:</strong> Làm hết 40 câu → submit → xem điểm.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 30px; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: var(--primary-light);">
+    <h3 style="color: var(--primary);">🎯 Cấu trúc đề thi</h3>
+    <ul style="margin-top: 10px;">
+      <li><strong>Hình thức:</strong> Trắc nghiệm 4 lựa chọn (A/B/C/D)</li>
+      <li><strong>Số câu:</strong> 40 câu</li>
+      <li><strong>Thời gian:</strong> 60 phút</li>
+      <li><strong>Điểm:</strong> 0.25đ/câu — Tổng 10 điểm</li>
+      <li><strong>Phạm vi:</strong> 7 chương trong đề cương</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top: 20px;">
+    <h3 style="color: var(--primary);">📊 Lịch sử làm bài</h3>
+    <div id="history-content">
+      <p style="color: var(--text-light);">Chưa có lịch sử. Hãy bắt đầu làm đề!</p>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <p><strong>🛡️ Ôn thi Nhập môn An toàn Thông tin</strong></p>
+  <p>Nội dung biên soạn tham khảo từ tài liệu môn học</p>
+</footer>
+
+<script>
+// Hiển thị lịch sử làm bài từ localStorage
+(function() {
+  try {
+    const all = JSON.parse(localStorage.getItem('onthi_results') || '{}');
+    const ids = Object.keys(all);
+    if (ids.length === 0) return;
+
+    const content = document.getElementById('history-content');
+    let html = '<div style="overflow-x:auto;"><table style="margin-top:8px;"><tr><th>Đề</th><th>Lần làm gần nhất</th><th>Điểm cao nhất</th><th>Số lần làm</th></tr>';
+
+    ids.sort().forEach(id => {
+      const records = all[id];
+      if (!records || records.length === 0) return;
+      const latest = records[records.length - 1];
+      const maxScore = Math.max(...records.map(r => r.score));
+      const date = new Date(latest.timestamp).toLocaleString('vi-VN');
+      html += `<tr>
+        <td><a href="quiz.html?id=${id}">Đề ${id}</a></td>
+        <td>${date}</td>
+        <td><strong style="color: var(--success);">${maxScore.toFixed(2)}/10</strong></td>
+        <td>${records.length}</td>
+      </tr>`;
+    });
+
+    html += '</table></div>';
+    html += '<button class="btn btn-outline" style="margin-top:10px;" onclick="if(confirm(\'Xoá toàn bộ lịch sử?\')) { localStorage.removeItem(\'onthi_results\'); location.reload(); }">🗑️ Xoá lịch sử</button>';
+
+    content.innerHTML = html;
+  } catch (e) { console.error(e); }
+})();
+</script>
+
+</body>
+</html>
